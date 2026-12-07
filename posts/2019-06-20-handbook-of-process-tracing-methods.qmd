@@ -5,6 +5,7 @@ date: '2019-06-20'
 categories:
   - Process Tracing
   - Decision Making
+topic: decisions
 ---
 WOOP WOOP - here it is - the second edition of our beloved "Handbook of Process Tracing Methods" 
 

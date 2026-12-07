@@ -5,5 +5,6 @@ author: Michael
 categories:
   - Methods
   - R
+topic: r
 ---
 <http://cran.r-project.org/web/packages/googleVis/> enables chart generation similar to the ones instroduced by [Hans Roesling](http://en.wikipedia.org/wiki/Hans_Rosling) in his [TED talk](http://en.wikipedia.org/wiki/Hans_Rosling) on poverty &#8211; extremly cool 🙂

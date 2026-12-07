@@ -1,0 +1,12 @@
+<%/*
+  Homepage listing: every post as a plain list (readable without JavaScript and
+  by search engines). _board.html turns this list into the information board.
+  Each post's row on the board comes from its `topic:` field.
+*/%>
+<ul class="board-posts">
+<% for (const item of items) { %>
+  <li data-topic="<%= item.topic || '' %>" data-date="<%= item.date %>" data-categories="<%= (item.categories || []).join('|') %>">
+    <time><%= item.date %></time> <a href="<%- item.path %>"><%- item.title.replace(/&(amp;)?#(\d+);/g, (m, a, n) => String.fromCharCode(Number(n))) %></a>
+  </li>
+<% } %>
+</ul>

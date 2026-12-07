@@ -6,6 +6,7 @@ categories:
   - Methods
   - R
   - Statistics
+topic: r
 ---
 This is mainly a note to self:
 

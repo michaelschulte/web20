@@ -8,6 +8,7 @@ sidebar:
   contents: auto
 editor_options: 
   chunk_output_type: console
+topic: tools
 ---
 
 [Ilias](https://www.ilias.de/en/lms-ilias-solutions-university/) is the start and end of all sorrow. Unfortunately, [my uni](https://www.unibe.ch) is locked in with Ilias - this post is not about this sad truth but a solution for all my interactions with students in my courses. What I was looking for is an easy, reproducible solution that allows me to generate slides, pdfs of said slides (students want pdfs for taking notes) and a webpage with all the necessary info about the course in one go. Ideally I want to work together with a TA on all of this. 

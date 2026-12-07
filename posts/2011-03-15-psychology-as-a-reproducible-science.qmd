@@ -5,6 +5,7 @@ author: Michael
 categories:
   - Methods
   - R
+topic: replication
 ---
 **Is Psychology ready for reproducible research?**
 

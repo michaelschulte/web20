@@ -5,6 +5,7 @@ author: Michael
 categories:
   - Replication
   - Science
+topic: replication
 ---
 The [replication crisis](https://en.wikipedia.org/wiki/Replication_crisis) has many interesting effects on how people (and scientists) think about Psychology (and, of course, other fields) &#8230; Here is a nice summary of [effects that are hard to replicate](https://digest.bps.org.uk/2016/09/16/ten-famous-psychology-findings-that-its-been-difficult-to-replicate/). Among them &#8216;classics&#8217; like the power pose or the big brother eyes. 
 

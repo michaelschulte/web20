@@ -4,6 +4,7 @@ date: 2014-05-07T01:12:06-07:00
 author: Michael
 categories:
   - Decision Making
+topic: decisions
 ---
 <p class="p1">
   Schulte-Mecklenbeck, M., & Kühberger, A. (2014). <a href="/uploads//2014/05/Schulte-Mecklenbeck2014.pdf">Out of sight – out of mind? Information acquisition patterns in risky choice framing</a>. <i>Polish Psychological Bulletin</i>, <i>45</i>, 21–28.

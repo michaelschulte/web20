@@ -4,6 +4,7 @@ author: MSM
 date: '2019-06-20'
 categories:
   - R
+topic: r
 ---
 
 So, here we go - new blogdown site ... thanks to Dan (https://twitter.com/dsquintana) to kicked me over the edge actually doing this ... 

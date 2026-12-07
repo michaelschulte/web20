@@ -8,6 +8,7 @@ sidebar:
   contents: auto
 editor_options: 
   chunk_output_type: console
+topic: teaching
 ---
 
 ```{r out.width='100%', echo = FALSE}

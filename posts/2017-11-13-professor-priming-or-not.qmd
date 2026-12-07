@@ -5,6 +5,7 @@ author: Michael
 categories:
   - Decision Making
   - Replication
+topic: replication
 ---
 
 This was my first contribution to a <a href="https://www.psychologicalscience.org/publications/replication-dijksterhuis-van-knippenberg">Registered Replication Report</a> (RRR). Being one of 40 participating labs was an interesting exercise – it might seem straightforward to run the same study in different labs, but we learned that such small things as ü, ä and ö can generate a huge amount of problems and work (read <a href="https://en.wikipedia.org/wiki/UTF-8">this</a> if you are into these kind of things).

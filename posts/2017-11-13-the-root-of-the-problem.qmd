@@ -4,6 +4,7 @@ date: 2017-11-13T05:44:06-07:00
 author: Michael
 categories:
   - Replication
+topic: replication
 ---
 One of the root causes of where we are (as a science) in psychology and many other disciplines in terms of reproducibility of key (and other) results could not be better summed up than by the man himself Daryl Bem (2002):
 

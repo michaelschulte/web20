@@ -4,6 +4,7 @@ date: 2014-09-25T01:37:27-07:00
 author: Michael
 categories:
   - R
+topic: r
 ---
 &nbsp;
 

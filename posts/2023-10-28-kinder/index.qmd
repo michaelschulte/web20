@@ -8,6 +8,7 @@ sidebar:
   contents: auto
 editor_options: 
   chunk_output_type: console
+topic: teaching
 ---
 Sometimes teaching turns out to be very different from the usual lecture on a Wednesday. I was asked (well I signed up) to teach in the Kinderuni (children's university) at my home institution, the [University of Bern](www.unibe.ch). This was part of program where children between the ages of 8-12 are invited to participate in a lecture (Friday) and then in a seminar (Saturday). In what follows I will mainly talk about the lecture. 
 

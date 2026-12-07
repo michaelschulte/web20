@@ -4,6 +4,7 @@ date: 2014-08-22T14:26:12-07:00
 author: Michael
 categories:
   - Decision Making
+topic: decisions
 ---
 Mal was Längeres zu unseren Lieblingsthemen: Essen und Entscheidungsforschung &#8230; Enjoy!
 

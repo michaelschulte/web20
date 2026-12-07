@@ -5,6 +5,7 @@ date: "2026-11-26"
 draft: false
 categories: [Science, Open Science, Climate]
 image: fig3.png
+topic: decisions
 ---
 
 Holzknecht, A., et al. (in press). [Fifty-five crowdsourced designs assessing carbon pricing support in the USA](https://doi.org/10.1038/s41562-026-02629-8). *Nature Human Behaviour*. [PDF](/_content/_pdf/Holzknecht2026.pdf) · [OSF](https://osf.io/ujvdn)

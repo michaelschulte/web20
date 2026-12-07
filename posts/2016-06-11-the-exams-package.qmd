@@ -5,6 +5,7 @@ author: Michael
 categories:
   - R
   - Teaching
+topic: teaching
 ---
 I gave the R package [exams](https://cran.r-project.org/web/packages/exams/index.html) a shot for my decision making lecture. Here is what it does:
 

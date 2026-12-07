@@ -1,245 +1,612 @@
 /* =============================================
-   GLOBAL BASE
+   SITE LOOK
+   Taken from the homepage information board: a grey ground, Archivo type,
+   slate boxes that open to white. Pages sit in an "opened box": a white panel
+   with a slate border.
    ============================================= */
+:root {
+  --msm-ground: #E9ECEF;
+  --msm-paper: #FFFFFF;
+  --msm-ink: #141A24;
+  --msm-muted: #3D4757;
+  --msm-slate: #26324A;
+  --msm-rule: #DDE1E6;
+  --msm-link: #2F55C4;
+  --msm-focus: #F0B429;
+}
+
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui,
+  font-family: Archivo, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui,
                Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--msm-ground);
+  color: var(--msm-ink);
   line-height: 1.65;
-  color: #333;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui,
-               Roboto, "Helvetica Neue", Arial, sans-serif;
-  color: #2c3e50;
+  font-family: Archivo, "Arial Narrow", sans-serif;
+  color: var(--msm-ink);
 }
 
 a {
-  color: #2980b9;
+  color: var(--msm-link);
+  text-underline-offset: 3px;
 }
 
 a:hover {
-  color: #1a5276;
+  color: #1E3C99;
   text-decoration: underline;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--msm-focus);
+  outline-offset: 2px;
+}
+
+/* The opened box: every page but the homepage */
+#quarto-document-content:not(:has(.board-home)) {
+  margin-top: 24px;
+  margin-bottom: 48px;
+  padding: clamp(24px, 4vw, 48px);
+  background: var(--msm-paper);
+  border: 2px solid var(--msm-slate);
+  border-radius: 2px;
 }
 
 /* =============================================
    NAVBAR
    ============================================= */
 .navbar {
-  background-color: #2c3e50 !important;
+  background-color: transparent !important;
   border-bottom: none !important;
   box-shadow: none !important;
 }
 
 .navbar-title {
-  color: #fff !important;
-  font-weight: 600;
-  font-size: 22px;
+  font-family: Archivo, "Arial Narrow", sans-serif;
+  color: var(--msm-ink) !important;
+  font-weight: 700;
+  font-size: 20px;
 }
 
 .navbar-nav .nav-link {
-  color: #bdc3c7 !important;
+  font-family: Archivo, "Arial Narrow", sans-serif;
+  color: var(--msm-muted) !important;
   font-size: 17px;
 }
 
 .navbar-nav .nav-link:hover,
 .navbar-nav .nav-link.active {
-  color: #fff !important;
+  color: var(--msm-ink) !important;
+}
+
+.navbar-nav .nav-link.active {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 /* =============================================
    FOOTER
    ============================================= */
-footer.footer {
-  background-color: #2c3e50;
-  color: #7f8c8d;
+footer.footer,
+.nav-footer {
+  background-color: transparent !important;
+  border-top: none !important;
 }
 
 .nav-footer {
-  color: #7f8c8d;
-  font-size: 12px;
+  color: var(--msm-muted);
+  font-size: 14px;
 }
 
 .nav-footer a {
-  color: #95a5a6;
+  color: var(--msm-muted);
 }
 
 .nav-footer a:hover {
-  color: #fff;
+  color: var(--msm-ink);
 }
 
 /* =============================================
-   BLOG LISTING
+   PAGE TITLES (posts, About, Publications)
    ============================================= */
-/* Category filter pills (sidebar: All, Decision Making…) */
-.quarto-listing-category .category {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  background: #ecf0f1;
-  color: #555;
-  border: none;
-  border-radius: 20px;
-  padding: 3px 10px;
-  cursor: pointer;
-  transition: background 0.15s, color 0.15s;
+#title-block-header {
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--msm-ink);
 }
 
-.quarto-listing-category .category:hover,
-.quarto-listing-category .category.active {
-  background: #2c3e50;
-  color: #fff;
+.quarto-title .title {
+  margin: 0;
+  font-size: clamp(34px, 5vw, 54px);
+  line-height: 1.02;
+  font-weight: 800;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--msm-ink);
 }
 
-/* Post rows */
-.quarto-post {
-  padding: 22px 0 !important;
-  border-top: 1px solid #ecf0f1 !important;
-  border-bottom: none !important;
+/* Categories under a post title, drawn as closed boxes */
+.quarto-title .quarto-categories {
+  margin-top: 16px;
+  gap: 6px;
 }
 
-/* Post title */
-.listing-title {
-  font-size: 17px !important;
-  font-weight: 600 !important;
-  color: #2c3e50 !important;
-  line-height: 1.35 !important;
+.quarto-title .quarto-categories .quarto-category {
+  margin: 0;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--msm-slate);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 600;
+  font-stretch: 87%;
+  text-transform: none;
+  letter-spacing: 0;
+  opacity: 1;
 }
 
-/* Post date + metadata */
-.listing-date,
-.metadata {
-  font-size: 11px !important;
-  color: #7f8c8d !important;
-  text-transform: uppercase;
-  letter-spacing: 0.7px;
+.quarto-title-meta {
+  margin-top: 16px;
 }
 
-/* Post description */
-.listing-description {
-  font-size: 13.5px;
-  color: #555;
-  line-height: 1.6;
+#title-block-header.quarto-title-block.default .quarto-title-meta-heading {
+  margin-top: 0;
+  opacity: 1;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--msm-muted);
 }
 
-/* Per-post category tags */
-.listing-category {
-  font-size: 10px !important;
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
-  background: #ecf0f1 !important;
-  color: #7f8c8d !important;
-  border: none !important;
-  border-radius: 3px !important;
-  padding: 2px 8px !important;
+.quarto-title-meta-contents,
+.quarto-title-meta-contents p {
+  font-size: 15px !important;
+  color: var(--msm-ink) !important;
 }
 
-.listing-category:hover {
-  background: #2c3e50 !important;
-  color: #fff !important;
+/* =============================================
+   POST TEXT
+   ============================================= */
+#quarto-document-content p,
+#quarto-document-content li {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--msm-ink);
+}
+
+#quarto-document-content h2 {
+  margin-top: 48px;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  border-bottom: 0;
+}
+
+#quarto-document-content h3 {
+  margin-top: 32px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+#quarto-document-content figcaption,
+#quarto-document-content .figure-caption {
+  font-size: 14px;
+  color: var(--msm-muted);
+}
+
+#quarto-document-content blockquote {
+  margin: 24px 0;
+  padding: 2px 0 2px 18px;
+  border-left: 3px solid var(--msm-slate);
+  color: var(--msm-muted);
+}
+
+#quarto-document-content pre,
+#quarto-document-content pre.sourceCode,
+#quarto-document-content div.sourceCode {
+  background: #F1F3F5;
+  border: 1px solid var(--msm-rule);
+  border-radius: 2px;
 }
 
 /* =============================================
    ABOUT PAGE (trestles template)
+   Portrait and links on the ground, the text in the opened box.
    ============================================= */
+#quarto-content > .quarto-about-trestles {
+  grid-column: page-start-inset / page-end-inset;
+  justify-self: center;
+  width: min(100%, 1100px);
+  gap: 40px;
+}
+
 .quarto-about-trestles .about-entity {
-  border-right: 1px solid #ecf0f1;
-  padding-right: 28px;
+  flex: 0 0 300px;
+  border-right: none;
+  padding-right: 0;
+}
+
+.quarto-about-trestles .about-image {
+  width: 100% !important;
+  border-radius: 2px !important;
+}
+
+.quarto-about-trestles #title-block-header {
+  border-bottom: 0;
+  margin-bottom: 8px;
+}
+
+.about-links {
+  gap: 8px;
 }
 
 .about-link {
-  color: #2980b9 !important;
-  font-size: 14px;
+  padding: 10px 14px !important;
+  border: 0 !important;
+  border-radius: 2px !important;
+  background: var(--msm-slate);
+  color: #FFFFFF !important;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none !important;
 }
 
 .about-link:hover {
-  color: #1a5276 !important;
+  background: var(--msm-paper);
+  color: var(--msm-ink) !important;
+  box-shadow: inset 0 0 0 2px var(--msm-slate);
 }
 
-.about-contents h2 {
-  font-size: 15px !important;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: #2c3e50;
-  border-bottom: 1px solid #ecf0f1;
-  padding-bottom: 6px;
-  margin-top: 28px;
-}
-
-/* More specific than "#quarto-document-content p", which nests inside here */
-.about-contents p,
-.about-contents li,
-.about-contents #quarto-document-content p,
-.about-contents #quarto-document-content li {
-  font-size: 17px;
-  color: #444;
-  line-height: 1.7;
-}
-
-/* =============================================
-   POST DETAIL
-   ============================================= */
-.quarto-title .title {
-  font-size: 28px;
-  font-weight: 700;
-  color: #2c3e50;
-  letter-spacing: -0.4px;
-  line-height: 1.25;
-}
-
-.quarto-title-meta {
-  font-size: 11px;
-  color: #7f8c8d;
-}
-
-.quarto-title-meta-heading {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  color: #7f8c8d;
-}
-
-#quarto-document-content p {
-  font-size: 15px;
-  line-height: 1.75;
-  color: #333;
-}
-
-#quarto-document-content h2 {
-  font-size: 19px;
-  font-weight: 700;
-  color: #2c3e50;
+.about-contents #quarto-document-content h2 {
   margin-top: 36px;
+  padding-top: 12px;
+  font-size: 22px;
+  border-top: 2px solid var(--msm-ink);
 }
 
-#quarto-document-content pre,
-#quarto-document-content pre.sourceCode {
-  background: #f4f6f8;
-  border: 1px solid #dde3ea;
-  border-radius: 4px;
+.about-contents #quarto-document-content p {
+  font-size: 17px;
+}
+
+.about-contents #quarto-document-content > p:first-child {
+  font-size: 20px;
+  line-height: 1.55;
 }
 
 /* =============================================
    PUBLICATIONS
+   Each year sits left of its papers, like the board's reading panel.
    ============================================= */
+#quarto-document-content .cell:has(> h3 + ul.list-group) {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  column-gap: 32px;
+}
+
+#quarto-document-content .cell:has(> h3 + ul.list-group) > h3 {
+  grid-column: 1;
+  margin: 0;
+  padding-top: 18px;
+  font-size: 30px;
+  line-height: 1;
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
+}
+
+#quarto-document-content .cell:has(> h3 + ul.list-group) > ul {
+  grid-column: 2;
+  margin-bottom: 32px;
+}
+
+@media (max-width: 700px) {
+  #quarto-document-content .cell:has(> h3 + ul.list-group) {
+    display: block;
+  }
+}
+
 .list-group-item {
-  border-color: #ecf0f1;
-  padding: 16px 0;
-  font-size: 14px;
+  padding: 18px 0;
+  background: transparent;
+  border-color: var(--msm-rule);
+  font-size: 16px;
   line-height: 1.6;
-  color: #444;
+  color: var(--msm-ink);
 }
 
 .btn-outline-dark {
-  color: #2980b9 !important;
-  border-color: #2980b9 !important;
-  font-size: 11px;
-  font-weight: 500;
+  margin-top: 8px;
+  padding: 5px 10px;
+  border: 0 !important;
+  border-radius: 2px;
+  background: var(--msm-slate);
+  color: #FFFFFF !important;
+  font-size: 13px;
+  font-weight: 600;
+  font-stretch: 87%;
 }
 
 .btn-outline-dark:hover {
-  background-color: #2980b9 !important;
-  color: #fff !important;
-  border-color: #2980b9 !important;
+  background: var(--msm-paper) !important;
+  color: var(--msm-ink) !important;
+  box-shadow: inset 0 0 0 2px var(--msm-slate);
+}
+
+/* =============================================
+   HOMEPAGE: INFORMATION BOARD
+   The list from _board.ejs is turned into the board by _board.html.
+   ============================================= */
+.board-home {
+  font-family: Archivo, "Arial Narrow", sans-serif;
+  color: #141A24;
+  max-width: 1216px;
+  margin: 0 auto;
+}
+
+.board-intro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 64px;
+  align-items: flex-end;
+  padding: 40px 0;
+}
+
+.board-title {
+  margin: 0;
+  font-size: clamp(64px, 10vw, 128px);
+  line-height: 0.86;
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.03em;
+  color: #141A24;
+}
+
+#quarto-document-content .board-intro p {
+  flex: 1 1 340px;
+  max-width: 480px;
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.5;
+  color: #141A24;
+}
+
+.board-home a {
+  color: #141A24;
+  text-decoration: none;
+}
+
+.board-home a:hover {
+  color: #2F55C4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.board-home button:focus-visible,
+.board-home a:focus-visible {
+  outline: 3px solid #F0B429;
+  outline-offset: 2px;
+}
+
+/* Without JavaScript the plain list stays */
+.board-posts {
+  list-style: none;
+  padding: 0;
+  font-size: 17px;
+}
+
+.board-posts li {
+  padding: 6px 0;
+}
+
+.board-posts time {
+  display: inline-block;
+  width: 7em;
+  color: #3D4757;
+}
+
+/* The grid */
+.board-scroll {
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.board-grid {
+  display: grid;
+  gap: 5px;
+  min-width: 1060px;
+}
+
+.board-year {
+  font-size: 13px;
+  font-weight: 600;
+  font-stretch: 70%;
+  color: #3D4757;
+  text-align: center;
+}
+
+.board-topic {
+  display: flex;
+  align-items: center;
+  padding-right: 10px;
+  font-size: 16px;
+  line-height: 1.15;
+  font-weight: 700;
+  font-stretch: 80%;
+}
+
+.board-box {
+  min-width: 0;
+  height: 58px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: #26324A;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 24px;
+  font-weight: 700;
+  font-stretch: 62%;
+  cursor: pointer;
+}
+
+.board-box.is-empty {
+  background: transparent;
+  border: 1px dashed #B3BAC5;
+  cursor: default;
+}
+
+.board-box.is-open {
+  background: #FFFFFF;
+  color: #141A24;
+  box-shadow: inset 0 0 0 2px #26324A;
+}
+
+.board-total {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  font-size: 15px;
+  font-weight: 600;
+  font-stretch: 70%;
+  color: #3D4757;
+}
+
+/* The reading panel */
+.board-pane {
+  margin-top: 20px;
+  min-height: 280px;
+  padding: 24px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 48px;
+  background: #FFFFFF;
+  border: 2px solid #26324A;
+  border-radius: 2px;
+}
+
+.board-pane-head {
+  flex: 1 1 220px;
+  max-width: 300px;
+}
+
+#quarto-document-content .board-pane-year {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
+  color: #141A24;
+  border: 0;
+  padding: 0;
+}
+
+#quarto-document-content .board-pane-topic {
+  margin: 10px 0 0;
+  line-height: 1.25;
+  font-size: 18px;
+  font-weight: 600;
+  font-stretch: 87%;
+  color: #141A24;
+}
+
+.board-pane-list {
+  flex: 999 1 480px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.board-pane-list li {
+  display: flex;
+  gap: 20px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-top: 1px solid #DDE1E6;
+}
+
+.board-pane-day {
+  flex: none;
+  width: 64px;
+  font-size: 14px;
+  font-stretch: 87%;
+  color: #3D4757;
+}
+
+.board-pane-list a {
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 600;
+  font-stretch: 87%;
+}
+
+/* Your path */
+.board-path {
+  margin-top: 36px;
+  padding-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: baseline;
+  border-top: 2px solid #141A24;
+}
+
+#quarto-document-content .board-path h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  font-stretch: 87%;
+  color: #141A24;
+}
+
+#quarto-document-content .board-path-empty {
+  margin: 0;
+  font-size: 16px;
+  color: #3D4757;
+}
+
+.board-path-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.board-path-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 12px;
+  background: #FFFFFF;
+  border-radius: 2px;
+  font-size: 15px;
+  font-stretch: 87%;
+}
+
+.board-path-n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  background: #F0B429;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.board-path-box {
+  font-weight: 600;
+}
+
+.board-path-secs {
+  color: #3D4757;
 }

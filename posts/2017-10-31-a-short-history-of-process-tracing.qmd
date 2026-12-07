@@ -4,6 +4,7 @@ date: 2017-10-31T00:10:34-07:00
 author: Michael
 categories:
   - Decision Making
+topic: decisions
 ---
 Finally out (already mentioned [earlier this year](http://www.schulte-mecklenbeck.com/2017/04/growing-up-to-be-old/)) &#8211; now in it&#8217;s full glory @ [Current Directions in Psychological Science.](http://journals.sagepub.com/doi/pdf/10.1177/0963721417708229)
 

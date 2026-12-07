@@ -6,6 +6,7 @@ categories:
   - Decision Making
   - Methods
   - Science
+topic: decisions
 ---
 Joe [Henrich](http://www.psych.ubc.ca/~henrich/home.html) published a target article in BBS talking about how economics and psychology base their research on WEIRD (Western, Educated, Industrialized, Rich and Democratic) subjects. 
 

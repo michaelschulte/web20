@@ -5,6 +5,7 @@ author: Michael
 categories:
   - R
   - Statistics
+topic: r
 ---
 Across the street at the [Revolution blog](http://blog.revolutionanalytics.com/2010/07/charting-the-world-cup.html) a nice example of using R with data from the cloud (see another post on this topic [here](http://www.schulte-mecklenbeck.com/?p=105)) shows us the distribution of fouls during the just finished World Cup in a nice barchart. Even more interesting than the fact that Holland rules this category is the way the data are collected from a Google spreadsheet page. 
 

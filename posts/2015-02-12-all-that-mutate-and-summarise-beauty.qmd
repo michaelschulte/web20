@@ -5,6 +5,7 @@ author: Michael
 categories:
   - R
   - Statistics
+topic: r
 ---
 The friendly people from RStudio recently started a [webinar series](http://www.rstudio.com/resources/webinars/) with talks on the following topics (among others):
 

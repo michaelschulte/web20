@@ -4,6 +4,7 @@ author: MSM
 date: '2020-01-19'
 categories:
   - Open Science
+topic: replication
 ---
 
 This will be fun - Lecture series on Open Science, Replication, Reproducibility, Open Data and many more.

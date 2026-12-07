@@ -4,6 +4,7 @@ date: 2011-04-14T23:15:45-07:00
 author: Michael
 categories:
   - R
+topic: r
 ---
 This is old - by should still work :) - comment on how to do this in 2019 below ...
 

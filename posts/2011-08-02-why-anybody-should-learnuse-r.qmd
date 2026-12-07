@@ -6,6 +6,7 @@ categories:
   - Methods
   - R
   - Statistics
+topic: r
 ---
 I had a discussion the other day on the re-appearing topic why one should learn R &#8230;  
 I took the list below from the [R-Bloggers](http://www.r-bloggers.com/10-reasons-why-a-grad-student-should-use-r/) which argues why grad students should learn R:

@@ -5,6 +5,7 @@ author: Michael
 categories:
   - Decision Making
   - Process Tracing
+topic: decisions
 ---
 Some papers have somewhat weird starting points &#8211; this one had an awesome starting point &#8211; Lake Louise (Canada):
 

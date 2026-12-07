@@ -8,6 +8,7 @@ sidebar:
   contents: auto
 editor_options: 
   chunk_output_type: console
+topic: teaching
 ---
 And for the last big external teaching in 2023 I turn to the Seniorenuni (senior university) at the [University of Bern](www.unibe.ch). This is a program where seniors can sign up for a lecture series that runs approx. two lectures each week(!) for the entire term ( [Seniorenuni](https://www.seniorenuni.unibe.ch/programm/)). I suggested a lecture on Open Science and Replication a while ago (maybe back in 2019 for the first time) but was turned down in the selection process. This kind of motivated me to send an application every year and finally in 2023 I was accepted (I am not saying they did not like the subject - but I am pretty sure they did not like the subject).
 

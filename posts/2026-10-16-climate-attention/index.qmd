@@ -7,6 +7,7 @@ categories: [Science, Decision Making, Process Tracing]
 image: fig1.png
 sidebar:
   contents: auto
+topic: decisions
 ---
 
 ![Example trial of the new Carbon Emission Task. (a) Bonus and carbon information is hidden behind boxes. (b) Hovering the mouse over a box reveals its content. (c) All information opened at once, for illustration only.](fig1.png){#fig-cet fig-alt="Three panels of a decision screen with two options, A and B. Each option has a Bonus box and a Carbon box. In panel a all four boxes are closed and coloured; in panel b the mouse has opened Option B's bonus, showing 75.00 cents; in panel c all boxes are open, showing bonuses of 45.00 and 75.00 cents and carbon emissions of 10.25 and 30.75 pounds."}

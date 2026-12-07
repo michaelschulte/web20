@@ -1,0 +1,160 @@
+<script>
+// Information board: turns the homepage post list into a Mouselab-style board.
+// Rows are topics (the `topic:` field of each post), columns are years, newest
+// on the left. Opening a box shows its posts in the panel under the board, and
+// "Your path" records which boxes the reader opened and for how long.
+(function () {
+  const list = document.querySelector('.board-posts');
+  if (!list) return;
+
+  const TOPICS = [
+    ['decisions', 'Decisions and process tracing', 'Decisions'],
+    ['replication', 'Replication and open science', 'Replication'],
+    ['r', 'R and data', 'R'],
+    ['tools', 'Tools and workflow', 'Tools'],
+    ['teaching', 'Teaching, talks, media', 'Teaching'],
+    ['academia', 'Academic life', 'Academic life']
+  ];
+  // A post without a topic still lands on the board, by its categories.
+  function topicOf(li) {
+    const t = li.dataset.topic;
+    if (TOPICS.some(([k]) => k === t)) return t;
+    const c = li.dataset.categories.split('|');
+    if (c.includes('Replication') || c.includes('Open Science')) return 'replication';
+    if (c.includes('Teaching') || c.includes('Podcast')) return 'teaching';
+    if (c.includes('R')) return 'r';
+    if (c.includes('Decision Making') || c.includes('Process Tracing')) return 'decisions';
+    if (c.includes('Methods')) return 'tools';
+    return 'academia';
+  }
+
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const posts = {};
+  let newest = null;
+  let minYear = Infinity, maxYear = -Infinity;
+  list.querySelectorAll('li').forEach((li) => {
+    const d = li.dataset.date;
+    const y = Number(d.slice(0, 4));
+    const a = li.querySelector('a');
+    const id = topicOf(li) + '-' + y;
+    const post = { date: d, title: a.innerHTML, href: a.getAttribute('href'),
+      day: Number(d.slice(8, 10)) + ' ' + MONTHS[Number(d.slice(5, 7)) - 1] };
+    (posts[id] = posts[id] || []).push(post);
+    if (!newest || d > newest.date) newest = { date: d, id };
+    minYear = Math.min(minYear, y);
+    maxYear = Math.max(maxYear, y);
+  });
+  Object.values(posts).forEach((p) => p.sort((a, b) => (a.date < b.date ? 1 : -1)));
+  const years = [];
+  for (let y = maxYear; y >= minYear; y--) years.push(y);
+
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  // The grid
+  const board = el('div', 'board');
+  const scroll = el('div', 'board-scroll');
+  const grid = el('div', 'board-grid');
+  grid.style.gridTemplateColumns = '11.5rem repeat(' + years.length + ', minmax(0, 1fr)) 2.75rem';
+  grid.setAttribute('role', 'group');
+  grid.setAttribute('aria-label', 'Posts by topic and year');
+  grid.appendChild(el('div'));
+  years.forEach((y) => grid.appendChild(el('div', 'board-year', String(y))));
+  grid.appendChild(el('div', 'board-year board-total', 'all'));
+
+  const boxes = {};
+  TOPICS.forEach(([key, label]) => {
+    grid.appendChild(el('div', 'board-topic', label));
+    let total = 0;
+    years.forEach((y) => {
+      const id = key + '-' + y;
+      const n = (posts[id] || []).length;
+      total += n;
+      if (!n) { grid.appendChild(el('div', 'board-box is-empty')); return; }
+      const b = el('button', 'board-box', String(n));
+      b.type = 'button';
+      b.setAttribute('aria-label', label + ', ' + y + ', ' + n + (n === 1 ? ' post' : ' posts'));
+      b.setAttribute('aria-controls', 'board-pane');
+      const open = () => openBox(id);
+      b.addEventListener('mouseenter', open);
+      b.addEventListener('focus', open);
+      b.addEventListener('click', open);
+      boxes[id] = b;
+      grid.appendChild(b);
+    });
+    grid.appendChild(el('div', 'board-total', String(total)));
+  });
+  scroll.appendChild(grid);
+  board.appendChild(scroll);
+
+  // The reading panel
+  const pane = el('div', 'board-pane');
+  pane.id = 'board-pane';
+  pane.setAttribute('aria-live', 'polite');
+  const head = el('div', 'board-pane-head');
+  const paneYear = el('h2', 'board-pane-year');
+  const paneTopic = el('p', 'board-pane-topic');
+  head.append(paneYear, paneTopic);
+  const paneList = el('ul', 'board-pane-list');
+  pane.append(head, paneList);
+  board.appendChild(pane);
+
+  // Your path
+  const path = el('section', 'board-path');
+  path.setAttribute('aria-live', 'polite');
+  path.appendChild(el('h2', null, 'Your path'));
+  const pathEmpty = el('p', 'board-path-empty', 'The newest box is open. Every box you open next is logged here, with how long you looked.');
+  const pathList = el('ol', 'board-path-list');
+  path.append(pathEmpty, pathList);
+  board.appendChild(path);
+
+  list.before(board);
+  list.hidden = true;
+
+  // Opening boxes
+  let current = null, openedAt = 0, step = 0;
+  const shortName = (id) => {
+    const [key, y] = id.split('-');
+    return TOPICS.find(([k]) => k === key)[2] + ' ' + y;
+  };
+  function openBox(id) {
+    if (id === current) return;
+    const now = performance.now();
+    if (current) {
+      boxes[current].classList.remove('is-open');
+      boxes[current].removeAttribute('aria-expanded');
+      const ms = now - openedAt;
+      if (ms >= 300) logStep(current, ms);
+    }
+    current = id;
+    openedAt = now;
+    boxes[id].classList.add('is-open');
+    boxes[id].setAttribute('aria-expanded', 'true');
+    const [key, y] = id.split('-');
+    paneYear.textContent = y;
+    paneTopic.textContent = TOPICS.find(([k]) => k === key)[1];
+    paneList.replaceChildren(...posts[id].map((p) => {
+      const li = el('li');
+      const a = el('a');
+      a.href = p.href;
+      a.innerHTML = p.title;
+      li.append(el('span', 'board-pane-day', p.day), a);
+      return li;
+    }));
+  }
+  function logStep(id, ms) {
+    pathEmpty.hidden = true;
+    const li = el('li');
+    li.append(el('span', 'board-path-n', String(++step)), el('span', 'board-path-box', shortName(id)),
+      el('span', 'board-path-secs', (ms / 1000).toFixed(1) + ' s'));
+    pathList.appendChild(li);
+    while (pathList.children.length > 12) pathList.firstChild.remove();
+  }
+
+  if (newest) openBox(newest.id);
+})();
+</script>

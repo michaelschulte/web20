@@ -7,6 +7,7 @@ categories:
   - Replication
   - Science
   - Teaching
+topic: replication
 ---
 This syllabus of an (obviously) awesome class has a ton of good reads:
 

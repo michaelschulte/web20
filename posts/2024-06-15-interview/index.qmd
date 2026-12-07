@@ -8,6 +8,7 @@ sidebar:
   contents: auto
 editor_options: 
   chunk_output_type: console
+topic: teaching
 ---
 
 ![Foto: Erin Gyger (08.06.2024)](../_images/einkauf.png)

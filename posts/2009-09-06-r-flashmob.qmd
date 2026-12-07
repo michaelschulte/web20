@@ -5,6 +5,7 @@ author: Michael
 categories:
   - R
   - Statistics
+topic: r
 ---
 From: The R Flashmob Project  
 Subject: R Flashmob #2

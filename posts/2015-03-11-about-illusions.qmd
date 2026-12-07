@@ -4,6 +4,7 @@ date: 2015-03-11T00:58:52-07:00
 author: Michael
 categories:
   - Decision Making
+topic: decisions
 ---
 [Andrew Gelman talked](http://andrewgelman.com/2015/03/10/the-illusion-of-the-illusion-of-control/) about a really [old paper](http://www.schulte-mecklenbeck.com/pubs/Kuehberger1995.pdf) I did together with [Anton Kühberger](http://www.uni-salzburg.at/index.php?id=29678) ages ago. It was actually the first paper / &#8216;real&#8217; scientific project I was involved in.
 

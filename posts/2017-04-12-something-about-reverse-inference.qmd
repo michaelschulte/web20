@@ -6,6 +6,7 @@ categories:
   - Decision Making
   - Process Tracing
   - R
+topic: decisions
 ---
 
 Often, when we run process tracing studies (e.g., eye-tracking, mouse-tracking, thinking-aloud) we talk about cognitive processes (things we can&#8217;t observe) in a way that they are actually and directly observable. This is pretty weird &#8211; which becomes obvious when looking at the data from the paper below. In this paper we simply instruct participants to follow a strategy when making choices between risky gamble problems. Taking the example of fixation duration we see that there is surprisingly litte difference between calculating an expected value, using a heuristic (priority heuristic) and just making decisions without instructions (no instruction) &#8230; maybe we should rethink our mapping of observation to cognitive processes a bit?

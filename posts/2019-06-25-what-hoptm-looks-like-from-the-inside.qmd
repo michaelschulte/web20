@@ -5,6 +5,7 @@ date: '2019-06-25'
 categories:
   - Process Tracing
   - R
+topic: decisions
 ---
 
 As mentioned some days ago our [Handbook of Process Tracing Methods](https://www.schulte-mecklenbeck.com/post/hoptm/) is out in the wild ... 

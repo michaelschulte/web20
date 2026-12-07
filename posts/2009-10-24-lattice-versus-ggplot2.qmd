@@ -5,6 +5,7 @@ author: Michael
 categories:
   - R
   - Statistics
+topic: r
 ---
 I really liked Lattice for generating graphs in R until I saw what ggplot2 can do &#8230;  
 One of the big differences between the two is the theory on which ggplot2 is based upon. There are clear modular building blocks that can be applied in a consistent manner on any graph generated. Both packages are extremely versatile but at the end of the day I think ggplot2 provides a clearer structure and hence more flexibility &#8230;
